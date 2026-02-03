@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Hackathon Winner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100">
+
+    <div id="app">
+        
+        <div id="view-landing" class="view-section h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-600 to-purple-700 text-white p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+            
+            <div class="relative z-10 text-center">
+                <h1 class="text-6xl font-black mb-2 tracking-tight">Campus<span class="text-yellow-300">Connect</span></h1>
+                <p class="text-xl opacity-90 mb-12 font-light">The Next Gen Event Management System</p>
+                
+                <div class="flex flex-col md:flex-row gap-8 justify-center">
+                    <button onclick="router.navigate('student')" class="role-card group">
+                        <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="user" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold">Student</h2>
+                        <p class="text-sm opacity-70 mt-2">Register & View Tickets</p>
+                    </button>
+
+                    <button onclick="router.navigate('admin')" class="role-card group">
+                        <div class="bg-yellow-400/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield" class="w-8 h-8 text-yellow-300"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-yellow-300">Organizer</h2>
+                        <p class="text-sm opacity-70 mt-2">Manage Events & Approvals</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-student" class="view-section hidden max-w-4xl mx-auto p-6 min-h-screen">
+            <header class="mb-8 flex justify-between items-center sticky top-0 bg-slate-50/90 backdrop-blur-sm py-4 z-20">
+                <div class="flex items-center gap-4">
+                    <button onclick="router.navigate('landing')" class="back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h1 class="text-3xl font-bold text-slate-800">Student Dashboard</h1>
+                </div>
+                <span class="badge-indigo flex items-center gap-2"><div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> Online</span>
+            </header>
+
+            <div id="student-events-grid" class="grid gap-6 md:grid-cols-2 pb-20">
+                </div>
+        </div>
+
+        <div id="view-admin" class="view-section hidden max-w-6xl mx-auto p-6 min-h-screen">
+            <header class="mb-8 flex justify-between items-center sticky top-0 bg-slate-50/90 backdrop-blur-sm py-4 z-20">
+                <div class="flex items-center gap-4">
+                    <button onclick="router.navigate('landing')" class="back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h1 class="text-3xl font-bold text-slate-800">Organizer Portal</h1>
+                </div>
+                <button onclick="admin.toggleForm()" class="btn-primary flex items-center gap-2 shadow-lg shadow-indigo-200">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Create Event
+                </button>
+            </header>
+
+            <div id="create-event-form" class="hidden bg-white p-6 rounded-2xl shadow-xl border border-indigo-100 mb-8 animate-in ring-1 ring-black/5">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-lg text-slate-800">New Event Details</h3>
+                    <button onclick="admin.toggleForm()" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="admin.createEvent(event)" class="grid grid-cols-2 gap-4">
+                    <input type="text" name="title" placeholder="Event Title" class="input-field col-span-2" required>
+                    <input type="date" name="date" class="input-field" required>
+                    <input type="time" name="time" class="input-field" required>
+                    <input type="text" name="loc" placeholder="Location (e.g. Auditorium)" class="input-field" required>
+                    <input type="number" name="cap" placeholder="Capacity" class="input-field" required>
+                    <button type="submit" class="col-span-2 btn-primary py-3">Launch Event</button>
+                </form>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <h2 class="text-xl font-bold text-slate-700 flex items-center gap-2"><i data-lucide="activity" class="w-5 h-5"></i> Live Events</h2>
+                    <div id="admin-events-list" class="space-y-4">
+                        </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 h-fit sticky top-24">
+                    <h2 class="text-lg font-bold mb-4 flex items-center gap-2 text-indigo-900">
+                        <i data-lucide="users" class="text-indigo-600"></i> Pending Requests
+                    </h2>
+                    <div id="admin-approvals-list" class="space-y-3">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ticket-modal" class="modal-overlay">
+        <div class="ticket-card">
+            <div class="bg-indigo-600 p-6 text-white text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full bg-white/10" style="background-image: radial-gradient(white 1px, transparent 1px); background-size: 10px 10px; opacity: 0.3;"></div>
+                <h2 class="text-2xl font-bold relative z-10 tracking-widest">OFFICIAL PASS</h2>
+                <p class="text-[10px] uppercase tracking-[0.2em] relative z-10 opacity-80 mt-1">CampusConnect Verified</p>
+            </div>
+            <div class="ticket-rip"></div>
+            
+            <div class="p-8 text-center bg-white">
+                <h3 id="modal-event-title" class="text-xl font-bold text-slate-800 mb-1">Event Name</h3>
+                <p id="modal-student-name" class="text-sm text-slate-500 mb-6 font-medium">Student Name</p>
+                
+                <div class="border-4 border-slate-900 p-2 rounded-xl inline-block mb-6 shadow-lg bg-white">
+                    <img id="modal-qr-code" src="" alt="Ticket QR" class="w-40 h-40 mix-blend-multiply">
+                </div>
+                
+                <p class="text-xs text-slate-400 uppercase tracking-wide">Scan at entrance</p>
+            </div>
+
+            <button onclick="ui.closeModal()" class="w-full bg-slate-50 py-4 text-slate-600 font-bold hover:bg-slate-100 transition-colors border-t border-slate-100 text-sm uppercase tracking-wider">
+                Close Ticket
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <div class="bg-green-500 p-2 rounded-full text-white shadow-lg shadow-green-500/40">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm text-white">Update Received!</h4>
+            <p id="toast-message" class="text-xs text-slate-300">Your status has changed.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
